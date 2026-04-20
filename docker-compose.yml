@@ -1,0 +1,34 @@
+services:
+  backend:
+    build:
+      context: ./backend
+    container_name: traffic-backend
+    ports:
+      - "5000:5000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+    container_name: traffic-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
+
+  sender:
+    build:
+      context: ./sender
+    container_name: traffic-sender
+    environment:
+      CSV_PATH: /data/ip_addresses.csv
+      INGEST_URL: http://backend:5000/ingest
+      TIME_SCALE: "25"
+      REQUEST_TIMEOUT: "5"
+      START_DELAY_SECONDS: "4"
+    volumes:
+      - ./ip_addresses.csv:/data/ip_addresses.csv:ro
+    depends_on:
+      - backend
+    restart: "no"

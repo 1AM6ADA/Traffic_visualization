@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Traffic Visualisation - Assignment 2</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <aside id="panel">
+        <h1>Live Traffic Globe</h1>
+        <p class="sub">Streaming packet locations from backend.</p>
+
+        <div class="stats">
+          <div><span>Total:</span> <strong id="totalCount">0</strong></div>
+          <div><span>Suspicious:</span> <strong id="suspiciousCount">0</strong></div>
+          <div><span>Normal:</span> <strong id="normalCount">0</strong></div>
+          <div><span>Visible points:</span> <strong id="visibleCount">0</strong></div>
+        </div>
+
+        <div class="controls">
+          <button id="pauseBtn">Pause stream</button>
+          <button id="rotationBtn">Stop rotation</button>
+          <label class="checkbox-row">
+            <input type="checkbox" id="suspiciousOnly" />
+            Show suspicious only
+          </label>
+          <label for="trailSeconds">Trail duration (seconds)</label>
+          <input type="range" id="trailSeconds" min="5" max="30" step="1" value="10" />
+          <span id="trailValue">10s</span>
+        </div>
+
+        <h2>Top locations (lat,lon)</h2>
+        <ol id="topLocations"></ol>
+      </aside>
+      <main id="globeContainer"></main>
+    </div>
+
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://unpkg.com/three@0.164.1/build/three.module.js",
+          "three/addons/": "https://unpkg.com/three@0.164.1/examples/jsm/"
+        }
+      }
+    </script>
+    <script type="module" src="main.js"></script>
+  </body>
+</html>
